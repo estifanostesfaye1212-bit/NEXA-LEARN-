@@ -13,10 +13,6 @@ app.get(["/", "/index.html"], (_req, res) => {
   return res.sendFile(path.join(__dirname, "index.html"));
 });
 
-app.get("/index.html.html", (_req, res) => {
-  return res.sendFile(path.join(__dirname, "index.html.html"));
-});
-
 app.use((req, res) => {
   if (req.method === "GET" || req.method === "HEAD") {
     return res.sendFile(path.join(__dirname, "index.html"));

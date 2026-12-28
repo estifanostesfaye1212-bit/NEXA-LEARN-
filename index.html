@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NEXA Learn — Interactive Study Hub (Grades 2–8)</title>
+  <meta name="description" content="Interactive Study Hub for Grades 2–8 with lessons, books, songs, activities, and quizzes." />
+  <meta property="og:title" content="NEXA Learn" />
+  <meta property="og:description" content="Interactive Study Hub for Grades 2–8 with lessons, books, songs, activities, and quizzes." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235B67E8'/%3E%3Cstop offset='1' stop-color='%2342C9A5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-size='32' font-weight='900' fill='%23fff'%3EN%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --bg-1: #F5F7FF;
@@ -1302,6 +1306,64 @@
       font-weight: 700;
       color: var(--muted);
     }
+
+    .app-toast {
+      position: fixed;
+      bottom: 1.4rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      max-width: min(92vw, 560px);
+      padding: 0.78rem 1.15rem;
+      border-radius: 16px;
+      border: 1px solid var(--glass-border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: 0 18px 42px rgba(41, 52, 81, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .app-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+    .app-toast.ok {
+      border-color: rgba(66, 201, 165, 0.7);
+      background: #EFFCF8;
+      color: var(--accent-dark);
+    }
+    .app-toast.err {
+      border-color: rgba(217, 72, 72, 0.55);
+      background: #FFF1F1;
+      color: var(--danger);
+    }
+    .app-toast.info {
+      border-color: rgba(91, 103, 232, 0.45);
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+    .app-toast-action {
+      padding: 0.35rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .app-toast-action:hover {
+      background: rgba(41, 52, 81, 0.08);
+    }
   </style>
 </head>
 <body>
@@ -1325,6 +1387,8 @@
       <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
     </div>
   </header>
+
+  <div id="appToast" class="app-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <main class="container">
     <section class="control-bar glass" aria-label="Grade and section controls">
@@ -1412,7 +1476,6 @@
           <div class="video-wrap">
             <iframe
               id="lessonVideo"
-              src=""
               title="Embedded YouTube learning video"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerpolicy="strict-origin-when-cross-origin"
@@ -1701,8 +1764,8 @@
           title: "Nouns, Verbs & Sentences",
           body: "Words work together in sentences! Nouns name a person, place, animal, or thing. Verbs show actions. Every sentence starts with a capital letter and ends with punctuation.",
           activity: "Write 3 short sentences using a capital letter, an animal noun, an action verb, and a period!",
-          videoTitle: "🎵 Learning Fun",
-          videoUrl: "",
+          videoTitle: "🎵 Action Verbs & Sentences — Homeschool Pop",
+          videoUrl: "https://www.youtube.com/embed/nxtaLqImKH4",
           quiz: [
             Q("In 'The little frog hopped,' which word is the NOUN?", ["little", "frog", "hopped", "The"], 1, "Names an animal.", "'Frog' is a noun naming an animal."),
             Q("In 'Maya quickly wrote a note,' which word is the VERB?", ["Maya", "quickly", "wrote", "note"], 2, "Shows the action.", "'Wrote' is the action verb."),
@@ -1732,8 +1795,8 @@
           title: "Community Helpers & Rules",
           body: "Communities are made of neighbors who help one another—teachers, doctors, firefighters, farmers, and mail carriers. Fair rules keep our neighborhoods safe and kind.",
           activity: "Draw a thank-you card for one community helper who makes your neighborhood better.",
-          videoTitle: "🎵 Learning Fun",
-          videoUrl: "",
+          videoTitle: "🎬 Community Helpers for Kids — Kids Academy",
+          videoUrl: "https://www.youtube.com/embed/jt2q1cHsH6E",
           quiz: [
             Q("Which helper responds first to put out house fires and rescue people?", ["Paramedic", "Firefighter", "Librarian", "Mechanic"], 1, "Drives a red fire engine.", "Firefighters fight fires and rescue people."),
             Q("Who helps citizens learn reading, math, and teamwork in class?", ["Coach", "Teacher", "Mail carrier", "Pharmacist"], 1, "Leads classroom lessons.", "Teachers guide students' learning."),
@@ -1763,8 +1826,8 @@
           title: "Healthy Habits & Movement",
           body: "Strong, happy bodies need healthy food, clean water, active play, good sleep, and daily brushing and handwashing to keep germs away!",
           activity: "Do 10 gentle jumping jacks, drink a glass of water, and notice how awake your body feels!",
-          videoTitle: "🎵 Learning Fun",
-          videoUrl: "",
+          videoTitle: "🎬 Healthy Habits for Kids — ClickView",
+          videoUrl: "https://www.youtube.com/embed/dhpCdqOtuj0",
           quiz: [
             Q("How long should you brush your teeth each morning and night?", ["About 10 seconds", "About 2 minutes", "About 15 seconds", "About 20 minutes"], 1, "Long enough to reach every tooth.", "Dentists recommend brushing for 2 minutes twice daily."),
             Q("When is washing your hands with soap MOST important?", ["Only after bedtime", "Before eating and after using the restroom", "Once every Sunday", "Before putting on shoes"], 1, "Blocks germ spread.", "Clean hands stop germs from entering your body."),
@@ -1794,8 +1857,8 @@
           title: "Colors, Shapes & Rhythm",
           body: "Red, yellow, and blue are the three primary colors—mix them to make orange, green, and purple! Music blends steady beats, fast or slow tempos, and loud or soft sounds.",
           activity: "Clap a steady 4-beat rhythm (1-2-3-4), then draw a sunny picture using primary colors!",
-          videoTitle: "🎵 Learning Fun",
-          videoUrl: "",
+          videoTitle: "🎵 The Shape Song — Scratch Garden",
+          videoUrl: "https://www.youtube.com/embed/jqNuEJCxkLg",
           quiz: [
             Q("Which three colors are the PRIMARY colors in painting?", ["Orange, green, purple", "Red, yellow, blue", "Red, green, white", "Black, gray, white"], 1, "Cannot be made by mixing other paints.", "Red, yellow, and blue are the three primary colors."),
             Q("Which secondary color forms when you mix yellow and blue?", ["Orange", "Green", "Purple", "Brown"], 1, "Think of leaves and grass.", "Yellow + blue = green."),
@@ -1889,8 +1952,8 @@
           title: "Habitats, Life Cycles & Soil",
           body: "Animal habitats supply food, water, shelter, and space. Living things grow through life cycles, and soil forms slowly from weathered rocks mixed with decayed leaves.",
           activity: "Sketch the 4 stages of a butterfly life cycle: Egg, Caterpillar, Chrysalis, Butterfly!",
-          videoTitle: "🎵 Learning Fun",
-          videoUrl: "",
+          videoTitle: "🎬 Home Sweet Habitat — Crash Course Kids",
+          videoUrl: "https://www.youtube.com/embed/p15IrEuhYmo",
           quiz: [
             Q("Which four essentials must EVERY healthy habitat supply?", ["Food, water, shelter, space", "Heat, snow, sand, noise", "Shade, soil, wind, rocks", "Light, salt, caves, fog"], 0, "Think of survival needs.", "Habitats provide food, water, shelter, and space."),
             Q("Why do camels survive well in hot deserts?", ["They breathe underwater", "They store fat in humps and conserve water", "They shed all skin in summer", "They hibernate underground for years"], 1, "Desert adaptations.", "Camels tolerate heat and long gaps without water."),
@@ -1920,8 +1983,8 @@
           title: "Maps, Continents & Goods",
           body: "Earth holds 7 huge continents and 5 vast oceans! Communities trade goods (items you can touch) and services (jobs people do to help others) to meet everyone's needs.",
           activity: "Name 3 goods in your backpack and 2 services people in your town perform!",
-          videoTitle: "🎵 Learning Fun",
-          videoUrl: "",
+          videoTitle: "🎬 Continents of the World — Homeschool Pop",
+          videoUrl: "https://www.youtube.com/embed/YrT5jcnu8NA",
           quiz: [
             Q("How many continents and oceans does Earth have?", ["5 continents, 7 oceans", "7 continents, 5 oceans", "6 continents, 4 oceans", "8 continents, 3 oceans"], 1, "Count carefully!", "Earth has 7 continents and 5 oceans."),
             Q("Which continent contains Ethiopia, Kenya, and Egypt?", ["Asia", "Africa", "Europe", "South America"], 1, "Second-largest continent.", "All three nations are in Africa."),
@@ -1951,8 +2014,8 @@
           title: "Nutrition, Teamwork & Safety",
           body: "Balanced meals mix fruits, vegetables, grains, and proteins to fuel energy and growth. In sports and games, good teamwork means encouraging friends and playing fairly!",
           activity: "Build a pretend 'rainbow plate' on paper with 4 colorful healthy foods!",
-          videoTitle: "🎵 Learning Fun",
-          videoUrl: "",
+          videoTitle: "🎬 The 5 Fabulous Food Groups — SciShow Kids",
+          videoUrl: "https://www.youtube.com/embed/L9ymkJK2QCU",
           quiz: [
             Q("Which nutrient primarily repairs and builds growing muscles?", ["Protein", "Added sugar", "Salt", "Food coloring"], 0, "Found in beans, eggs, and fish.", "Proteins supply amino acids to build muscles."),
             Q("Which food provides long-lasting whole-grain energy?", ["Oatmeal or brown rice", "Soda pop", "Gummy candy", "Whipped frosting"], 0, "Complex carbohydrates.", "Whole grains release steady energy."),
@@ -1982,8 +2045,8 @@
           title: "Secondary Colors, Pattern & Instruments",
           body: "Artists mix primary colors to create secondary colors (orange, green, purple) and repeat shapes to build visual patterns. Musicians organize instruments into families!",
           activity: "Design a repeating geometric pattern border (circle, triangle, square) across a sheet of paper!",
-          videoTitle: "🎵 Learning Fun",
-          videoUrl: "",
+          videoTitle: "🎵 The Colors Song — Scratch Garden",
+          videoUrl: "https://www.youtube.com/embed/N8yuyekP_So",
           quiz: [
             Q("Which set lists ALL THREE secondary colors?", ["Orange, green, purple", "Red, yellow, blue", "Red, orange, yellow", "Blue, brown, black"], 0, "Mixed from pairs of primaries.", "Orange, green, and purple are secondary colors."),
             Q("Which instrument belongs to the PERCUSSION family?", ["Flute", "Xylophone", "Clarinet", "Violin"], 1, "Struck with mallets.", "Xylophones are pitched percussion instruments."),
@@ -2077,8 +2140,8 @@
           title: "Paragraphs, Similes & Grammar",
           body: "Strong Grade 4 readers spot similes and metaphors, use vivid verbs, organize paragraphs around clear topics, and tell apart facts from opinions.",
           activity: "Write one creative simile comparing a fast runner to something in nature using 'as' or 'like'!",
-          videoTitle: "🎵 Learning Fun",
-          videoUrl: "",
+          videoTitle: "🎵 Similes and Metaphors — The Bazillions",
+          videoUrl: "https://www.youtube.com/embed/uoSBVNUO2LU",
           quiz: [
             Q("Which sentence contains a SIMILE rather than a metaphor?", ["The clouds were cotton balls.", "Her smile was sunshine.", "He swam like a dolphin through the pool.", "The classroom is a beehive."], 2, "Look for 'like' or 'as.'", "'Like a dolphin' makes an explicit simile."),
             Q("What figure of speech is 'The test was a mountain to climb'?", ["Simile", "Metaphor", "Onomatopoeia", "Alliteration"], 1, "Direct comparison without 'like/as.'", "Metaphors state one thing IS another."),
@@ -2108,8 +2171,8 @@
           title: "Government, Rules & History",
           body: "Communities choose fair leaders, write laws to protect citizens, and remember important events from history that shaped the way we live today.",
           activity: "List 2 fair rules you would create if you were mayor of a friendly town for a day!",
-          videoTitle: "🎵 Learning Fun",
-          videoUrl: "",
+          videoTitle: "🎬 The Purpose of Government — Homeschool Pop",
+          videoUrl: "https://www.youtube.com/embed/S2bxkt3Nbpk",
           quiz: [
             Q("Who serves as the elected chief executive leading a city government?", ["Governor", "Mayor", "Senator", "Judge"], 1, "Heads local town/city hall.", "Mayors oversee municipal services."),
             Q("Why are secret ballots important in democratic elections?", ["To make voting slower", "So voters choose freely without pressure or fear", "To hide election results forever", "To allow only one candidate"], 1, "Protects voter privacy.", "Secret ballots keep elections fair."),
@@ -2139,8 +2202,8 @@
           title: "Landforms, Regions & Maps",
           body: "Earth's surface features mountains, valleys, plains, plateaus, islands, and peninsulas. Maps use compass roses, scales, and legends to show distance and direction.",
           activity: "Draw a quick treasure map with a compass rose, a river, a mountain, and a map key!",
-          videoTitle: "🎵 Learning Fun",
-          videoUrl: "",
+          videoTitle: "🎬 Landforms, Hey! — Crash Course Kids",
+          videoUrl: "https://www.youtube.com/embed/FN6QX43QB4g",
           quiz: [
             Q("What distinguishes an ISLAND from a peninsula?", ["Islands have water on all sides; peninsulas on three sides", "Peninsulas have no beaches", "Islands are always deserts", "There is no difference"], 0, "Count how many sides touch water.", "Peninsulas attach to land on one side."),
             Q("A high, flat-topped landform rising steeply above surrounding land is a ___.", ["Valley", "Plateau", "Delta", "Strait"], 1, "Think of a tabletop.", "Plateaus are elevated flatlands."),
@@ -2170,8 +2233,8 @@
           title: "Body Systems, First Aid & Fitness",
           body: "Your bones form a supportive skeleton, muscles pull bones to move, and lungs bring oxygen into your body. Staying hydrated, stretching, and basic safety keep you strong!",
           activity: "Time how long you can balance gently on one foot, then switch feet and try again!",
-          videoTitle: "🎵 Learning Fun",
-          videoUrl: "",
+          videoTitle: "🎬 Systems of the Human Body — Dr. Binocs Show",
+          videoUrl: "https://www.youtube.com/embed/Z3uDJh_ZYPc",
           quiz: [
             Q("Which THREE roles does your skeletal system perform?", ["Support frame, protect organs, and aid movement with muscles", "Pump blood, digest food, produce sweat", "Make thoughts, hear sounds, see colors", "Filter air only"], 0, "Bones anchor muscles and guard organs.", "Skeleton gives structure and protection."),
             Q("Which bone structure protects the delicate spinal cord?", ["Skull", "Rib cage", "Vertebrae (spine)", "Pelvis"], 2, "Runs down your back.", "Vertebrae form a protective column."),
@@ -2265,8 +2328,8 @@
           title: "Theme, Structure & Essays",
           body: "Strong Grade 5 writers structure multi-paragraph pieces with transitions, distinguish literal from figurative language, and use Greek/Latin roots to decode challenging words.",
           activity: "Write a 3-sentence paragraph about your favorite hobby using 'First,' 'Also,' and 'Finally.'",
-          videoTitle: "🎵 Learning Fun",
-          videoUrl: "",
+          videoTitle: "🎬 Finding the Theme — Reading Lesson",
+          videoUrl: "https://www.youtube.com/embed/6pHGB7eTwwg",
           quiz: [
             Q("How does a story's THEME differ from its plot summary?", ["Theme is a universal life lesson; summary retells events", "Theme lists every character's name", "Summary must rhyme", "There is no difference"], 0, "Bigger message than plot.", "Themes state timeless insights."),
             Q("What does the Greek root 'geo' mean in 'geology' and 'geography'?", ["Sky", "Earth", "Water", "Time"], 1, "Studies Earth.", "'Geo' means Earth."),
@@ -2296,8 +2359,8 @@
           title: "World Regions, Rivers & Climate",
           body: "Major rivers like the Nile, Amazon, and Mississippi shape farming and cities. Understanding latitude, hemispheres, and biomes helps explain Earth's diverse landscapes.",
           activity: "Name one biome (desert, rainforest, grassland, or tundra) and 2 animals that live there!",
-          videoTitle: "🎵 Learning Fun",
-          videoUrl: "",
+          videoTitle: "🎬 Climate Zones for Kids — Learn Bright",
+          videoUrl: "https://www.youtube.com/embed/Kp7ZhvJXrMc",
           quiz: [
             Q("Into which sea does the Nile River empty after flowing north?", ["Red Sea", "Black Sea", "Mediterranean Sea", "Arabian Sea"], 2, "North coast of Egypt.", "The Nile delta meets the Mediterranean Sea."),
             Q("Which coordinate line measures distance EAST or WEST of 0°?", ["Latitude", "Longitude", "Equator", "Altitude"], 1, "Vertical meridians.", "Longitude runs east–west from Prime Meridian."),
@@ -2327,8 +2390,8 @@
           title: "Ancient Civilizations & Trade",
           body: "Ancient civilizations—Egypt, Mesopotamia, Aksum, the Indus Valley, and China—developed writing, farming irrigation, monumental architecture, and trade networks.",
           activity: "Design a tiny symbol (pictograph) representing 'school,' 'water,' and 'friendship'!",
-          videoTitle: "🎵 Learning Fun",
-          videoUrl: "",
+          videoTitle: "🎬 Ancient Mesopotamia for Kids — Learn Bright",
+          videoUrl: "https://www.youtube.com/embed/EHkAGKgoyGo",
           quiz: [
             Q("How did the Kingdom of Aksum build enormous wealth in ancient times?", ["Controlling Red Sea trade linking Africa, Arabia, India, and Rome", "Mining icebergs", "Only painting caves", "Building underwater tunnels"], 0, "Major port city: Adulis.", "Aksum traded ivory, gold, and spices."),
             Q("What unlocked modern scholars' ability to translate Egyptian hieroglyphics?", ["Great Pyramid blueprint", "The Rosetta Stone (same decree in 3 scripts)", "Paper money", "Silk scrolls"], 1, "Included ancient Greek.", "The Rosetta Stone acted as a key."),
@@ -2358,8 +2421,8 @@
           title: "Rights, Responsibilities & Democracy",
           body: "In a democracy, citizens share rights like free speech and education alongside responsibilities like obeying laws, respecting diversity, and participating in community choices.",
           activity: "List 1 right every student has at school and 1 responsibility that protects it for everyone!",
-          videoTitle: "🎵 Learning Fun",
-          videoUrl: "",
+          videoTitle: "🎬 What Is Democracy? — Learn Bright",
+          videoUrl: "https://www.youtube.com/embed/CmrO44KM7yk",
           quiz: [
             Q("From which two Greek roots does 'democracy' come?", ["Demos (people) + kratos (power/rule)", "Domus (house) + logos (word)", "Geo (earth) + kratos (law)", "Polis (city) + sophia (wisdom)"], 0, "Literal meaning: rule by the people.", "Citizens hold ultimate authority."),
             Q("Freedom of speech protects peaceful expression — EXCEPT when speech:", ["Disagrees with a leader", "Directly harms safety, spreads fraud, or incites violence", "Shares a new idea", "Asks questions in class"], 1, "Rights carry limits protecting others.", "One person's freedom ends where harm begins."),
@@ -2453,8 +2516,8 @@
           title: "Earth Layers, Space & Thermal Energy",
           body: "Earth is layered into crust, mantle, outer core, and inner core. Moving tectonic plates build mountains and trigger earthquakes, while heat flows by conduction, convection, and radiation.",
           activity: "Draw Earth's 4 layers like a sliced fruit and label crust, mantle, outer core, and inner core!",
-          videoTitle: "🎵 Learning Fun",
-          videoUrl: "",
+          videoTitle: "🎬 Layers of the Earth — Dr. Binocs Show",
+          videoUrl: "https://www.youtube.com/embed/y6lsclqlZ5c",
           quiz: [
             Q("Why does Earth's inner core remain solid even though it is hotter than the liquid outer core?", ["It is made only of granite rock", "Immense overlying pressure squeezes iron and nickel atoms into a solid", "It receives no heat from radioactive decay", "Ocean water cools it directly"], 1, "Both pressure and temperature affect melting points.", "Extreme pressure raises the melting point enough to keep the inner core solid."),
             Q("Which tectonic plate boundary creates deep ocean trenches and volcanic mountain chains when one plate slides under another?", ["Divergent boundary", "Transform boundary", "Convergent subduction boundary", "Stationary fault"], 2, "Denser oceanic crust dives beneath continental crust.", "Subduction at convergent boundaries forms trenches and coastal volcanoes."),
@@ -2484,8 +2547,8 @@
           title: "Latitude, Longitude & Climate",
           body: "Global coordinates combine latitude (north/south of the Equator) and longitude (east/west of the Prime Meridian). Latitude, elevation, and ocean currents determine world climate zones.",
           activity: "Look up the latitude and longitude of your favorite world city and write which hemisphere it is in!",
-          videoTitle: "🎵 Learning Fun",
-          videoUrl: "",
+          videoTitle: "🎬 Latitude and Longitude — Smile and Learn",
+          videoUrl: "https://www.youtube.com/embed/0bA-vGdPJ5Y",
           quiz: [
             Q("A city located at 10°S, 35°E lies in which two hemispheres?", ["Northern and Eastern", "Southern and Eastern", "Southern and Western", "Northern and Western"], 1, "S means south of the Equator; E means east of the Prime Meridian.", "10°S is Southern Hemisphere and 35°E is Eastern Hemisphere."),
             Q("Why do lines of longitude (meridians) differ geometrically from lines of latitude (parallels)?", ["Longitude lines stay evenly spaced; latitude lines meet at the poles", "Longitude lines converge at the poles while latitude lines remain parallel", "Latitude lines only cross oceans", "Longitude lines never exceed 90°"], 1, "Picture orange slices versus ladder rungs.", "All meridians converge at the North and South Poles; parallels never intersect."),
@@ -2515,8 +2578,8 @@
           title: "Medieval World & Renaissance",
           body: "Between ancient times and modern industry, societies across Africa, Asia, the Middle East, and Europe expanded universities, science, printing, architecture, and global sea trade.",
           activity: "Name one medieval or Renaissance invention (like the printing press or compass) and how it changed learning!",
-          videoTitle: "🎵 Learning Fun",
-          videoUrl: "",
+          videoTitle: "🎬 The Renaissance — Crash Course World History",
+          videoUrl: "https://www.youtube.com/embed/Vufba_ZcoR0",
           quiz: [
             Q("What was a major long-term consequence of Gutenberg's movable-type printing press (c. 1440)?", ["Only monarchs were permitted to own books", "Books became cheaper and literacy and scientific ideas spread widely", "Handwriting immediately became illegal", "Trade routes across Asia shut down"], 1, "Fast reproduction lowered cost and widened access.", "Printing powered the Renaissance, Reformation, and Scientific Revolution."),
             Q("Why did the Renaissance flourish first in wealthy northern Italian city-states like Florence and Venice?", ["They had the coldest winters in Europe", "Medici bankers and Mediterranean trade wealth funded artists, architects, and scholars", "They were completely isolated from ancient Roman ruins", "They banned all merchant guilds"], 1, "Wealthy patrons plus access to classical texts fueled innovation.", "Trade prosperity enabled patronage of arts and humanist scholarship."),
@@ -2546,8 +2609,8 @@
           title: "Internet, Privacy & Logic Basics",
           body: "Good digital citizens protect personal privacy with strong passwords, check website credibility before trusting claims, and understand how computers store text and images as binary 0s and 1s.",
           activity: "Create an imaginary strong passphrase using 3 unrelated words, a number, and a symbol!",
-          videoTitle: "🎵 Learning Fun",
-          videoUrl: "",
+          videoTitle: "🎬 What Is the Internet? — Code.org",
+          videoUrl: "https://www.youtube.com/embed/Dxcc6ycZ73M",
           quiz: [
             Q("What decimal number is represented by the 4-bit binary string 1011?", ["9", "10", "11", "13"], 2, "Place values from left to right are 8, 4, 2, 1.", "8 + 0 + 2 + 1 = 11."),
             Q("Why do computers use binary (base 2) instead of decimal (base 10) inside electronic circuits?", ["Binary uses shorter paper manuals", "Two states (high/low voltage) are fast and reliable to detect with minimal error", "Decimal numbers cannot represent letters", "Binary requires zero electricity"], 1, "Transistors act like reliable on/off switches.", "Off (0) and On (1) resist electrical noise far better than 10 voltage levels."),
@@ -2641,8 +2704,8 @@
           title: "Persuasive Writing & Rhetoric",
           body: "Persuasive and argumentative writing aims to convince readers using clear claims, credible evidence, and sound reasoning. A strong essay introduces a debatable thesis statement, develops body paragraphs with facts, expert opinions, and examples, acknowledges and refutes counterarguments, and ends with a memorable call to action. Writers also draw on classic rhetorical appeals: ethos (credibility), pathos (emotion), and logos (logic). Precise word choice, active voice, and smooth transitions make arguments compelling and easy to follow.",
           activity: "Write a 5-sentence persuasive paragraph about extending school library hours. Underline your claim, circle one piece of logical evidence, and add one sentence answering a counterargument.",
-          videoTitle: "",
-          videoUrl: "",
+          videoTitle: "🎬 How to Use Rhetoric — TED-Ed",
+          videoUrl: "https://www.youtube.com/embed/3klMM9BkW5o",
           quiz: [
             Q("What separates a strong argumentative THESIS from a simple factual statement?", ["A thesis is longer than three sentences", "A thesis makes a debatable claim that requires evidence and reasoning to defend", "A thesis always uses exclamation marks", "A thesis hides the writer's viewpoint until the bibliography"], 1, "Ask: Could a reasonable person disagree?", "Facts like 'Water boils at 100°C' aren't debatable; a thesis argues a position."),
             Q("A speaker cites five years of crash data comparing crosswalk lighting before and after installation. Which rhetorical appeal is dominant?", ["Pathos", "Logos", "Ethos", "Alliteration"], 1, "Quantifiable evidence appeals to reason.", "Logos relies on verifiable data, cause-and-effect, and logic."),
@@ -2672,8 +2735,8 @@
           title: "Climate Zones & Human Geography",
           body: "Earth's climate varies widely depending on latitude, altitude, ocean currents, and distance from large bodies of water. Geographers classify climates into broad zones including tropical, arid (dry), temperate, continental, and polar regions. Climate directly shapes ecosystems, agriculture, architecture, and where people settle. Human geography studies population density, urbanization, migration, and cultural exchange — explaining why cities often grow near navigable rivers, coastlines, fertile plains, and trade crossroads.",
           activity: "Choose two cities at similar latitudes — one coastal and one inland. Compare their typical winter and summer temperatures and explain how the ocean affects them.",
-          videoTitle: "",
-          videoUrl: "",
+          videoTitle: "🎬 How Do We Classify Climates? — Crash Course Geography",
+          videoUrl: "https://www.youtube.com/embed/xiGhLGFkJjo",
           quiz: [
             Q("Why do places near 30° North and 30° South (such as the Sahara and Australian Outback) often have dry desert climates?", ["Cold polar glaciers block every cloud", "Sinking dry air masses from global convection cells prevent cloud formation", "Sunlight never strikes 30° latitude", "Dense rainforests absorb all coastal water"], 1, "Think of rising air at the Equator sinking again around 30° latitude.", "Descending subtropical high-pressure belts suppress rainfall."),
             Q("Two towns sit at the exact same latitude: Town A is on a coast and Town B is 1,200 km inland. How do their climates compare?", ["Town B has milder winters and summers", "Town A has narrower seasonal temperature swings because ocean water resists rapid heating and cooling", "Town A receives zero rainfall", "Both always share identical daily temperatures"], 1, "Water has much higher specific heat capacity than land.", "Maritime moderation softens both winter lows and summer highs."),
@@ -2703,8 +2766,8 @@
           title: "Forms of Government & Citizenship",
           body: "Societies organize power and law through different systems of government. In a democracy, authority ultimately rests with citizens who vote directly or choose representatives. Constitutional monarchies pair a symbolic royal head of state with an elected parliament, while authoritarian regimes concentrate power without free elections. Active citizenship involves more than voting: staying informed, obeying fair laws, respecting diverse viewpoints, paying taxes, serving on juries where applicable, and contributing to community problem-solving.",
           activity: "List three responsibilities you already practice as a young citizen at school or in your neighborhood, and explain how each helps the community function fairly.",
-          videoTitle: "",
-          videoUrl: "",
+          videoTitle: "🎬 Types of Government — Learn Bright",
+          videoUrl: "https://www.youtube.com/embed/w_zIq1Ad0mg",
           quiz: [
             Q("How does a REPRESENTATIVE democracy differ from a DIRECT democracy?", ["Citizens cannot vote in a representative democracy", "In a representative democracy citizens elect officials to make laws; in a direct democracy citizens vote directly on laws themselves", "Only monarchs govern representative democracies", "Direct democracies are used only in empires with 500 million residents"], 1, "Compare ancient Athens' assembly with modern parliaments.", "Large populations rely mainly on elected representatives plus occasional referendums."),
             Q("Which scenario BEST violates the 'rule of law'?", ["A senator receives a speeding ticket and pays the same fine as any citizen", "A cabinet official is exempted from criminal trials solely because of political rank", "A court throws out a law conflicting with the constitution", "Citizens appeal an unfair fine before an independent judge"], 1, "Equal accountability under public laws is the core test.", "When leaders stand above the law, rule of law breaks down."),
@@ -2734,8 +2797,8 @@
           title: "Data, Networks & Cybersecurity",
           body: "Modern digital devices communicate across networks using shared rules called protocols. Information travels in tiny pieces called packets routed through switches and routers to reach the right IP address. Meanwhile, strong cybersecurity practices protect accounts and data from threats like phishing, malware, and weak passwords. Understanding data storage (bits and bytes), spreadsheets, cloud backups, and privacy settings empowers students to work productively and stay safe online.",
           activity: "Audit one app or website you use regularly. Check three privacy settings and write down two tips you would give a younger student for spotting a phishing message.",
-          videoTitle: "",
-          videoUrl: "",
+          videoTitle: "🎬 Cybersecurity & Crime — Code.org",
+          videoUrl: "https://www.youtube.com/embed/AuYNXgO_f3Y",
           quiz: [
             Q("How many distinct values can a single 8-bit byte represent (from 00000000 to 11111111)?", ["8", "64", "128", "256"], 3, "Compute 2⁸ (two raised to the 8th power).", "Values run from 0 to 255, which is 256 total combinations."),
             Q("Why do internet protocols split large videos into small packets instead of sending one giant unbroken stream?", ["So packets travel only through fiber cable", "Packets can take flexible independent routes, share network links fairly, and only damaged packets need resending", "Routers cannot store more than 1 bit", "Videos lose color unless chopped"], 1, "Think resilience and efficiency across shared lines.", "Packet switching keeps the internet robust when links get busy or fail."),
@@ -2829,8 +2892,8 @@
           title: "Linear Equations & Slope",
           body: "Linear equations create straight lines when graphed on the coordinate plane. Slope-intercept form is y = mx + b, where m represents the slope (rate of change = rise ÷ run) and b is the y-intercept (where the line crosses the y-axis). To solve linear equations, apply inverse operations to both sides equally to isolate the variable. Systems of two linear equations can be solved by graphing their intersection point, substitution, or elimination.",
           activity: "Measure a staircase or ramp at home (rise and run of one step) to estimate its slope. Write the linear equation y = mx + 0 and find the height after 5 steps.",
-          videoTitle: "",
-          videoUrl: "",
+          videoTitle: "🎬 Slope-Intercept Form — Khan Academy",
+          videoUrl: "https://www.youtube.com/embed/IL3UCuXrUzE",
           quiz: [
             Q("Rewrite 4x − 2y = 10 in slope-intercept form to identify its slope and y-intercept.", ["m = −2, b = −5", "m = 2, b = −5", "m = 4, b = 10", "m = −4, b = 5"], 1, "Isolate y carefully: subtract 4x, then divide every term by −2.", "−2y = −4x + 10 → y = 2x − 5."),
             Q("What is the slope-intercept equation of the line passing through (2, 1) and (6, 9)?", ["y = 2x − 3", "y = 2x + 1", "y = (1/2)x", "y = 4x − 7"], 0, "Find m = (9−1)/(6−2) = 2, then substitute (2,1) into y = mx + b.", "1 = 2(2) + b → b = −3 → y = 2x − 3."),
@@ -2860,8 +2923,8 @@
           title: "Literary Analysis & Research Writing",
           body: "Strong Grade 8 readers move beyond summarizing plot to analyzing HOW authors create meaning through characterization, conflict, symbolism, irony, and theme. When writing a literary analysis or research paper, cite direct textual evidence smoothly, explain how each quote proves your claim, and distinguish primary sources (original diaries, speeches, data) from secondary sources (articles analyzing those originals). Accurate citations and consistent verb tense give academic writing polish and authority.",
           activity: "Choose a favorite story or film. Write one paragraph identifying its central theme and cite one specific scene that symbolizes or proves that theme.",
-          videoTitle: "",
-          videoUrl: "",
+          videoTitle: "🎬 Primary and Secondary Sources — Lincoln Learning",
+          videoUrl: "https://www.youtube.com/embed/3ASdbHUHfik",
           quiz: [
             Q("Which statement is a true literary THEME rather than a topic or plot summary?", ["Courage", "The hero climbs the tower and defeats the dragon", "True courage requires admitting fear rather than pretending to be invincible", "Chapter 4 takes place during winter"], 2, "Themes express a complete insight/message about life.", "A theme is a full universal statement, not a single word or plot recap."),
             Q("In a suspense thriller, viewers watch a villain hide behind a curtain while the unsuspecting detective jokes that the room is empty. Which device is at work?", ["Verbal irony", "Dramatic irony", "Onomatopoeia", "Alliteration"], 1, "Compare what the audience knows versus what the character knows.", "Audience awareness creates tension and dramatic irony."),
@@ -2891,8 +2954,8 @@
           title: "Industrial Revolution & Modern Era",
           body: "Beginning in Britain in the late 1700s, the Industrial Revolution transformed societies from farm-based economies into machine-powered industrial hubs. Innovations such as the steam engine, mechanized textile looms, railways, and the telegraph accelerated production and global trade. While industrialization boosted living standards and technological progress over time, it also sparked harsh factory conditions, urban crowding, child labor, and rapid environmental impact — prompting labor reforms, public schooling, and modern human-rights movements.",
           activity: "Create a two-column chart comparing life for a typical family before 1750 (agricultural era) and after 1880 (industrial era), covering work, transport, and communication.",
-          videoTitle: "",
-          videoUrl: "",
+          videoTitle: "🎬 The Industrial Revolution — Crash Course World History",
+          videoUrl: "https://www.youtube.com/embed/zhL5DCizj5c",
           quiz: [
             Q("Which combination of factors best explains why the Industrial Revolution began FIRST in Great Britain?", ["Lack of ports and total ban on banks", "Accessible coal and iron, navigable rivers/ports, capital from global trade, stable laws, and agricultural surplus", "Massive desert oil fields discovered in 1650", "Highest mountain ranges in Europe"], 1, "Resources + geography + capital + agricultural innovation aligned.", "The Agricultural Revolution freed labor while coal powered machinery."),
             Q("Why was James Watt's improved steam engine (1770s) such a turning point for factory placement?", ["It ran silently without fuel", "Factories no longer had to be built beside fast-flowing rivers for waterwheels and could move near cities, coal, and ports", "It replaced iron with wood", "It eliminated all transportation needs"], 1, "Steam decoupled industrial power from river geography.", "Urban manufacturing hubs rapidly multiplied."),
@@ -2922,8 +2985,8 @@
           title: "Constitution, Rights & Global Citizenship",
           body: "Constitutions safeguard fundamental human rights — such as freedom of expression, equal protection under the law, due process, and peaceful assembly — while outlining how governments may legitimately amend laws as society evolves. In an interconnected world, global citizenship asks us to look beyond national borders: understanding international cooperation, climate stewardship, sustainable development, fair trade, and humanitarian aid. Informed, ethical citizens participate thoughtfully both locally and globally.",
           activity: "Draft a 4-point 'Digital & Community Bill of Rights' for your classroom. For each right, write one matching responsibility that protects classmates equally.",
-          videoTitle: "",
-          videoUrl: "",
+          videoTitle: "🎬 The Making of the Constitution — TED-Ed",
+          videoUrl: "https://www.youtube.com/embed/uihNc_tdGbk",
           quiz: [
             Q("What distinguishes PROCEDURAL due process from unfair arbitrary governance?", ["Allowing secret trials without telling accused persons the charges", "Guaranteeing fair, transparent legal steps — notice, impartial hearing, right to defense, and appeal — before depriving liberty or property", "Punishing first and investigating years later", "Letting politicians override jury verdicts personally"], 1, "Process protects fairness even when someone is unpopular.", "Due process prevents unchecked abuse of police or state power."),
             Q("Why do constitutional drafters design formal amendment processes rather than allowing courts or leaders to rewrite text casually?", ["To freeze all laws permanently in 1800", "To allow peaceful, legitimate adaptation only when broad, deliberate public consensus supports change", "To hide laws from citizens", "To prevent any voting"], 1, "Balance stability with adaptability.", "Formal amendments preserve legitimacy across generations."),
@@ -4220,6 +4283,11 @@
       Object.values(FLASHCARDS).flat().map((c) => c.id)
     );
 
+    const PROGRESS_SCHEMA_VERSION = 1;
+    const MAX_IMPORT_BYTES = 1024 * 1024;
+    const MAX_STARS = 100000;
+    const MAX_HOMEWORK_NOTE_LENGTH = 5000;
+
     function loadSafeIdSet(key, validSet) {
       try {
         const raw = localStorage.getItem(key);
@@ -4232,7 +4300,7 @@
       }
     }
 
-    function loadSafeMap(key, validSet, valueCheck) {
+    function loadSafeMap(key, validSet, valueCheck, transform) {
       try {
         const raw = localStorage.getItem(key);
         if (!raw) return {};
@@ -4241,7 +4309,7 @@
         const out = {};
         Object.keys(parsed).forEach((k) => {
           if (validSet.has(k) && valueCheck(parsed[k])) {
-            out[k] = parsed[k];
+            out[k] = transform ? transform(parsed[k]) : parsed[k];
           }
         });
         return out;
@@ -4251,15 +4319,24 @@
     }
 
     function loadSafeNumber(key) {
-      const n = Number(localStorage.getItem(key));
-      return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+      try {
+        const n = Number(localStorage.getItem(key));
+        return Number.isFinite(n) && n >= 0 ? Math.min(Math.floor(n), MAX_STARS) : 0;
+      } catch {
+        return 0;
+      }
     }
 
     let passedIds = loadSafeIdSet(KEYS.passed, VALID_LESSON_IDS);
     let readIds = loadSafeIdSet(KEYS.read, VALID_LESSON_IDS);
     let activityIds = loadSafeIdSet(KEYS.activity, VALID_LESSON_IDS);
     let homeworkIds = loadSafeIdSet(KEYS.homework, VALID_LESSON_IDS);
-    let homeworkNotes = loadSafeMap(KEYS.homeworkNotes, VALID_LESSON_IDS, (v) => typeof v === "string");
+    let homeworkNotes = loadSafeMap(
+      KEYS.homeworkNotes,
+      VALID_LESSON_IDS,
+      (v) => typeof v === "string",
+      (v) => v.slice(0, MAX_HOMEWORK_NOTE_LENGTH)
+    );
     let bestScores = loadSafeMap(KEYS.bestScores, VALID_LESSON_IDS, (v) => Number.isFinite(v) && v >= 0 && v <= 20);
     let completedBooks = loadSafeIdSet(KEYS.books, VALID_BOOK_IDS);
     let masteredCards = loadSafeIdSet(KEYS.flashcards, VALID_FLASHCARD_IDS);
@@ -4304,16 +4381,55 @@
     const fcCompleteBanner = document.getElementById("fcCompleteBanner");
     const fcNextGradeBtn = document.getElementById("fcNextGradeBtn");
 
+    const appToastEl = document.getElementById("appToast");
+    let toastTimer = null;
+    let storageWarnShown = false;
+
+    function showToast(message, type = "info", options = {}) {
+      if (!appToastEl) return;
+      clearTimeout(toastTimer);
+      appToastEl.textContent = "";
+      appToastEl.className = `app-toast ${type} show`;
+      const msgSpan = document.createElement("span");
+      msgSpan.textContent = message;
+      appToastEl.appendChild(msgSpan);
+      if (options.actionLabel && typeof options.onAction === "function") {
+        const actionBtn = document.createElement("button");
+        actionBtn.type = "button";
+        actionBtn.className = "app-toast-action";
+        actionBtn.textContent = options.actionLabel;
+        actionBtn.addEventListener("click", () => {
+          clearTimeout(toastTimer);
+          appToastEl.classList.remove("show");
+          options.onAction();
+        });
+        appToastEl.appendChild(actionBtn);
+      }
+      const duration = options.duration ?? 4500;
+      toastTimer = setTimeout(() => {
+        appToastEl.classList.remove("show");
+      }, duration);
+    }
+
     function saveState() {
-      localStorage.setItem(KEYS.passed, JSON.stringify([...passedIds]));
-      localStorage.setItem(KEYS.read, JSON.stringify([...readIds]));
-      localStorage.setItem(KEYS.activity, JSON.stringify([...activityIds]));
-      localStorage.setItem(KEYS.homework, JSON.stringify([...homeworkIds]));
-      localStorage.setItem(KEYS.homeworkNotes, JSON.stringify(homeworkNotes));
-      localStorage.setItem(KEYS.bestScores, JSON.stringify(bestScores));
-      localStorage.setItem(KEYS.books, JSON.stringify([...completedBooks]));
-      localStorage.setItem(KEYS.flashcards, JSON.stringify([...masteredCards]));
-      localStorage.setItem(KEYS.stars, String(stars));
+      try {
+        localStorage.setItem(KEYS.passed, JSON.stringify([...passedIds]));
+        localStorage.setItem(KEYS.read, JSON.stringify([...readIds]));
+        localStorage.setItem(KEYS.activity, JSON.stringify([...activityIds]));
+        localStorage.setItem(KEYS.homework, JSON.stringify([...homeworkIds]));
+        localStorage.setItem(KEYS.homeworkNotes, JSON.stringify(homeworkNotes));
+        localStorage.setItem(KEYS.bestScores, JSON.stringify(bestScores));
+        localStorage.setItem(KEYS.books, JSON.stringify([...completedBooks]));
+        localStorage.setItem(KEYS.flashcards, JSON.stringify([...masteredCards]));
+        localStorage.setItem(KEYS.stars, String(Math.min(Math.max(0, Math.floor(stars)), MAX_STARS)));
+        return true;
+      } catch {
+        if (!storageWarnShown) {
+          storageWarnShown = true;
+          showToast("Browser storage is unavailable — progress will stay saved only for this session.", "err", { duration: 6000 });
+        }
+        return false;
+      }
     }
 
     function getGradeUnlockStats(grade) {
@@ -4529,13 +4645,15 @@
       if (lesson.videoUrl) {
         videoBox.classList.remove("hidden");
         document.getElementById("videoTitle").textContent = lesson.videoTitle || "🎵 Learning Video";
-        videoFrame.src = lesson.videoUrl;
+        if (videoFrame.getAttribute("src") !== lesson.videoUrl) {
+          videoFrame.setAttribute("src", lesson.videoUrl);
+        }
         videoFrame.title = lesson.videoTitle || lesson.title;
         const watchUrl = lesson.videoUrl.replace("/embed/", "/watch?v=");
         document.getElementById("videoFallbackLink").href = watchUrl;
       } else {
         videoBox.classList.add("hidden");
-        videoFrame.src = "";
+        videoFrame.removeAttribute("src");
       }
     }
 
@@ -5600,6 +5718,8 @@
 
     document.getElementById("exportProgressBtn").addEventListener("click", () => {
       const payload = {
+        schemaVersion: PROGRESS_SCHEMA_VERSION,
+        exportedAt: new Date().toISOString(),
         passedIds: [...passedIds],
         readIds: [...readIds],
         activityIds: [...activityIds],
@@ -5608,15 +5728,18 @@
         bestScores,
         completedBooks: [...completedBooks],
         masteredCards: [...masteredCards],
-        stars
+        stars: Math.min(Math.max(0, Math.floor(stars)), MAX_STARS)
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
       a.download = "nexa-learn-progress.json";
+      document.body.appendChild(a);
       a.click();
-      URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Progress exported to nexa-learn-progress.json.", "ok");
     });
 
     const importFileInput = document.getElementById("importFileInput");
@@ -5624,27 +5747,60 @@
     importFileInput.addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
+      if (file.size > MAX_IMPORT_BYTES) {
+        showToast("That file is too large (max 1 MB). Please choose a valid NEXA Learn export.", "err", { duration: 6000 });
+        importFileInput.value = "";
+        return;
+      }
       const reader = new FileReader();
+      reader.onerror = () => {
+        showToast("Could not read that file — please try again.", "err", { duration: 6000 });
+      };
       reader.onload = () => {
         try {
           const data = JSON.parse(String(reader.result));
+          if (!data || typeof data !== "object" || Array.isArray(data)) {
+            throw new Error("Invalid root object");
+          }
+          if (data.schemaVersion !== undefined && data.schemaVersion !== PROGRESS_SCHEMA_VERSION) {
+            throw new Error("Unsupported schema version");
+          }
+          const knownKeys = [
+            "passedIds",
+            "readIds",
+            "activityIds",
+            "homeworkIds",
+            "homeworkNotes",
+            "bestScores",
+            "completedBooks",
+            "masteredCards",
+            "stars"
+          ];
+          const hasRecognizedKey = knownKeys.some((k) => Object.prototype.hasOwnProperty.call(data, k));
+          if (!hasRecognizedKey) {
+            throw new Error("No recognized progress fields");
+          }
+
           if (Array.isArray(data.passedIds)) {
-            passedIds = new Set(data.passedIds.filter((id) => VALID_LESSON_IDS.has(id)));
+            passedIds = new Set(data.passedIds.filter((id) => typeof id === "string" && VALID_LESSON_IDS.has(id)));
           }
           if (Array.isArray(data.readIds)) {
-            readIds = new Set(data.readIds.filter((id) => VALID_LESSON_IDS.has(id)));
+            readIds = new Set(data.readIds.filter((id) => typeof id === "string" && VALID_LESSON_IDS.has(id)));
           }
           if (Array.isArray(data.activityIds)) {
-            activityIds = new Set(data.activityIds.filter((id) => VALID_LESSON_IDS.has(id)));
+            activityIds = new Set(data.activityIds.filter((id) => typeof id === "string" && VALID_LESSON_IDS.has(id)));
           }
           if (Array.isArray(data.homeworkIds)) {
-            homeworkIds = new Set(data.homeworkIds.filter((id) => VALID_LESSON_IDS.has(id)));
+            homeworkIds = new Set(data.homeworkIds.filter((id) => typeof id === "string" && VALID_LESSON_IDS.has(id)));
           }
+          let truncatedNotes = 0;
           if (data.homeworkNotes && typeof data.homeworkNotes === "object" && !Array.isArray(data.homeworkNotes)) {
             const nextNotes = {};
             Object.keys(data.homeworkNotes).forEach((k) => {
               if (VALID_LESSON_IDS.has(k) && typeof data.homeworkNotes[k] === "string") {
-                nextNotes[k] = data.homeworkNotes[k];
+                const rawNote = data.homeworkNotes[k];
+                if (rawNote.length > MAX_HOMEWORK_NOTE_LENGTH) truncatedNotes += 1;
+                nextNotes[k] = rawNote.slice(0, MAX_HOMEWORK_NOTE_LENGTH);
               }
             });
             homeworkNotes = nextNotes;
@@ -5660,15 +5816,16 @@
             bestScores = nextScores;
           }
           if (Array.isArray(data.completedBooks)) {
-            completedBooks = new Set(data.completedBooks.filter((id) => VALID_BOOK_IDS.has(id)));
+            completedBooks = new Set(data.completedBooks.filter((id) => typeof id === "string" && VALID_BOOK_IDS.has(id)));
           }
           if (Array.isArray(data.masteredCards)) {
-            masteredCards = new Set(data.masteredCards.filter((id) => VALID_FLASHCARD_IDS.has(id)));
+            masteredCards = new Set(data.masteredCards.filter((id) => typeof id === "string" && VALID_FLASHCARD_IDS.has(id)));
           }
           if (Number.isFinite(data.stars) && data.stars >= 0) {
-            stars = Math.floor(data.stars);
+            stars = Math.min(Math.floor(data.stars), MAX_STARS);
           }
           saveState();
+          syncGradeSelectorUI(currentGrade);
           updateBadges();
           renderLessons();
           renderActiveLesson();
@@ -5676,16 +5833,55 @@
           renderBooks();
           renderActiveBook();
           renderFlashcards();
-        } catch {
-          feedbackEl.textContent = "Could not import that file — please choose a valid NEXA Learn JSON export.";
-          feedbackEl.className = "feedback err";
+          const noteSuffix = truncatedNotes > 0 ? ` (${truncatedNotes} long note trimmed)` : "";
+          showToast(
+            `Progress imported! ${passedIds.size} quizzes passed, ${completedBooks.size} books, ${stars} stars${noteSuffix}.`,
+            "ok",
+            { duration: 5500 }
+          );
+        } catch (err) {
+          const msg = err && err.message === "Unsupported schema version"
+            ? "Could not import: unsupported export version."
+            : "Could not import that file — please choose a valid NEXA Learn JSON export.";
+          showToast(msg, "err", { duration: 6000 });
         }
       };
       reader.readAsText(file);
       importFileInput.value = "";
     });
 
-    document.getElementById("resetBtn").addEventListener("click", () => {
+    const resetBtnEl = document.getElementById("resetBtn");
+    let resetConfirmTimer = null;
+    let resetArmed = false;
+
+    resetBtnEl.addEventListener("click", () => {
+      if (!resetArmed) {
+        resetArmed = true;
+        resetBtnEl.textContent = "Confirm Reset?";
+        clearTimeout(resetConfirmTimer);
+        resetConfirmTimer = setTimeout(() => {
+          resetArmed = false;
+          resetBtnEl.textContent = "Reset";
+        }, 4000);
+        return;
+      }
+      clearTimeout(resetConfirmTimer);
+      resetArmed = false;
+      resetBtnEl.textContent = "Reset";
+
+      const snapshot = {
+        passedIds: new Set(passedIds),
+        readIds: new Set(readIds),
+        activityIds: new Set(activityIds),
+        homeworkIds: new Set(homeworkIds),
+        homeworkNotes: { ...homeworkNotes },
+        bestScores: { ...bestScores },
+        completedBooks: new Set(completedBooks),
+        masteredCards: new Set(masteredCards),
+        quizStates: JSON.parse(JSON.stringify(quizStates)),
+        stars
+      };
+
       passedIds.clear();
       readIds.clear();
       activityIds.clear();
@@ -5696,7 +5892,11 @@
       masteredCards.clear();
       Object.keys(quizStates).forEach((k) => delete quizStates[k]);
       stars = 0;
-      Object.values(KEYS).forEach((k) => localStorage.removeItem(k));
+      try {
+        Object.values(KEYS).forEach((k) => localStorage.removeItem(k));
+      } catch {
+        // Ignore storage errors in restricted contexts.
+      }
       syncGradeSelectorUI(currentGrade);
       updateBadges();
       renderLessons();
@@ -5705,6 +5905,34 @@
       renderBooks();
       renderActiveBook();
       renderFlashcards();
+
+      showToast("All progress was reset.", "info", {
+        duration: 10000,
+        actionLabel: "Undo",
+        onAction: () => {
+          passedIds = snapshot.passedIds;
+          readIds = snapshot.readIds;
+          activityIds = snapshot.activityIds;
+          homeworkIds = snapshot.homeworkIds;
+          homeworkNotes = snapshot.homeworkNotes;
+          bestScores = snapshot.bestScores;
+          completedBooks = snapshot.completedBooks;
+          masteredCards = snapshot.masteredCards;
+          Object.keys(quizStates).forEach((k) => delete quizStates[k]);
+          Object.assign(quizStates, snapshot.quizStates);
+          stars = snapshot.stars;
+          saveState();
+          syncGradeSelectorUI(currentGrade);
+          updateBadges();
+          renderLessons();
+          renderActiveLesson();
+          renderFinalQuiz();
+          renderBooks();
+          renderActiveBook();
+          renderFlashcards();
+          showToast("Progress restored!", "ok");
+        }
+      });
     });
 
     syncGradeSelectorUI(currentGrade);
